@@ -1,0 +1,233 @@
+{
+  "data": "SYNTHETIC - engineering demonstration only, not clinically validated",
+  "cv": "GroupKFold(k=5) by infant id; scalers fit per training fold",
+  "overall": {
+    "motor": {
+      "mae": 0.0499,
+      "rmse": 0.0628,
+      "r2": 0.7987
+    },
+    "visual": {
+      "mae": 0.0606,
+      "rmse": 0.0762,
+      "r2": 0.6791
+    },
+    "vocal": {
+      "mae": 0.0645,
+      "rmse": 0.0818,
+      "r2": 0.6649
+    }
+  },
+  "folds": [
+    {
+      "motor": {
+        "mae": 0.0497,
+        "rmse": 0.0625,
+        "r2": 0.7954
+      },
+      "visual": {
+        "mae": 0.0586,
+        "rmse": 0.0749,
+        "r2": 0.6841
+      },
+      "vocal": {
+        "mae": 0.0661,
+        "rmse": 0.0826,
+        "r2": 0.616
+      }
+    },
+    {
+      "motor": {
+        "mae": 0.0518,
+        "rmse": 0.0658,
+        "r2": 0.7803
+      },
+      "visual": {
+        "mae": 0.0592,
+        "rmse": 0.0742,
+        "r2": 0.7529
+      },
+      "vocal": {
+        "mae": 0.0635,
+        "rmse": 0.0808,
+        "r2": 0.697
+      }
+    },
+    {
+      "motor": {
+        "mae": 0.0503,
+        "rmse": 0.0632,
+        "r2": 0.8038
+      },
+      "visual": {
+        "mae": 0.0615,
+        "rmse": 0.077,
+        "r2": 0.6549
+      },
+      "vocal": {
+        "mae": 0.0657,
+        "rmse": 0.083,
+        "r2": 0.6482
+      }
+    },
+    {
+      "motor": {
+        "mae": 0.0488,
+        "rmse": 0.0604,
+        "r2": 0.7808
+      },
+      "visual": {
+        "mae": 0.061,
+        "rmse": 0.0764,
+        "r2": 0.6299
+      },
+      "vocal": {
+        "mae": 0.0658,
+        "rmse": 0.084,
+        "r2": 0.678
+      }
+    },
+    {
+      "motor": {
+        "mae": 0.0488,
+        "rmse": 0.0619,
+        "r2": 0.8205
+      },
+      "visual": {
+        "mae": 0.0625,
+        "rmse": 0.0782,
+        "r2": 0.6461
+      },
+      "vocal": {
+        "mae": 0.0616,
+        "rmse": 0.0783,
+        "r2": 0.669
+      }
+    }
+  ],
+  "per_bracket": {
+    "0-3M": {
+      "motor": {
+        "mae": 0.0487,
+        "rmse": 0.0605,
+        "r2": 0.7538
+      },
+      "visual": {
+        "mae": 0.0586,
+        "rmse": 0.0728,
+        "r2": 0.6438
+      },
+      "vocal": {
+        "mae": 0.0635,
+        "rmse": 0.081,
+        "r2": 0.6195
+      }
+    },
+    "3-6M": {
+      "motor": {
+        "mae": 0.0496,
+        "rmse": 0.0626,
+        "r2": 0.7975
+      },
+      "visual": {
+        "mae": 0.0613,
+        "rmse": 0.077,
+        "r2": 0.6651
+      },
+      "vocal": {
+        "mae": 0.0623,
+        "rmse": 0.0787,
+        "r2": 0.6319
+      }
+    },
+    "6-9M": {
+      "motor": {
+        "mae": 0.0516,
+        "rmse": 0.066,
+        "r2": 0.7904
+      },
+      "visual": {
+        "mae": 0.0602,
+        "rmse": 0.077,
+        "r2": 0.6757
+      },
+      "vocal": {
+        "mae": 0.0659,
+        "rmse": 0.0837,
+        "r2": 0.6707
+      }
+    },
+    "9-12M": {
+      "motor": {
+        "mae": 0.0491,
+        "rmse": 0.0607,
+        "r2": 0.848
+      },
+      "visual": {
+        "mae": 0.0627,
+        "rmse": 0.078,
+        "r2": 0.7305
+      },
+      "vocal": {
+        "mae": 0.0672,
+        "rmse": 0.0841,
+        "r2": 0.7265
+      }
+    }
+  },
+  "ablation": {
+    "questionnaire_only": {
+      "mae": 0.0785,
+      "rmse": 0.0995,
+      "r2": 0.4841,
+      "dims": 3
+    },
+    "vision_only": {
+      "mae": 0.0768,
+      "rmse": 0.0981,
+      "r2": 0.462,
+      "dims": 32
+    },
+    "audio_only": {
+      "mae": 0.0982,
+      "rmse": 0.126,
+      "r2": 0.1548,
+      "dims": 29
+    },
+    "vision_audio": {
+      "mae": 0.0683,
+      "rmse": 0.0866,
+      "r2": 0.5997,
+      "dims": 61
+    },
+    "full_64d": {
+      "mae": 0.0583,
+      "rmse": 0.0736,
+      "r2": 0.7142,
+      "dims": 64
+    }
+  },
+  "trajectory_alerts": {
+    "single_drop": {
+      "false_alarm_rate": 0.0967,
+      "sensitivity": 0.3588,
+      "windows": 6141
+    },
+    "ols": {
+      "false_alarm_rate": 0.0792,
+      "sensitivity": 0.5648,
+      "windows": 6141
+    },
+    "ols_confirmed": {
+      "false_alarm_rate": 0.0103,
+      "sensitivity": 0.3723,
+      "windows": 4581
+    }
+  },
+  "profiles": {
+    "declining": 470,
+    "improving": 489,
+    "transient": 491,
+    "typical": 1637
+  }
+}

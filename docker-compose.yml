@@ -1,0 +1,41 @@
+# Full four-tier stack with MongoDB. Not exercised on the development machine (no Docker
+# there) - the local scripts (setup.ps1 / start.ps1) are the verified path.
+#   docker compose up --build      ->  http://localhost:8080
+services:
+  mongo:
+    image: mongo:7.0
+    volumes: [mongo-data:/data/db]
+    restart: unless-stopped
+
+  inference:
+    build: ./inference
+    environment:
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-change-me-internal-token}
+      TRACK_WORKERS: "2"
+    expose: ["8001"]
+    restart: unless-stopped
+
+  gateway:
+    build: ./gateway
+    environment:
+      NODE_ENV: production
+      PORT: "4000"
+      INFERENCE_URL: http://inference:8001
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-change-me-internal-token}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      MONGO_URI: mongodb://mongo:27017
+      MEDIA_KEY: ${MEDIA_KEY:-}
+      CORS_ORIGIN: http://localhost:8080
+    volumes: [gateway-data:/app/data]
+    depends_on: [mongo, inference]
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    ports: ["8080:80"]
+    depends_on: [gateway]
+    restart: unless-stopped
+
+volumes:
+  mongo-data:
+  gateway-data:

@@ -1,0 +1,10 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+gateway/data/
+gateway/.env
+*.enc
+.DS_Store
